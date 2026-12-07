@@ -15,7 +15,6 @@ export * from "@/date/codecs";
 export * from "@/date/errors";
 export * from "@/date/utils";
 
-export * from "@/json/schemas/value";
 export * from "@/json/schemas/string";
 
 export type * from "@/uuid/types";
