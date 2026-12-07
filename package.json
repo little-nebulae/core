@@ -28,7 +28,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
-    "@ark/aot": "3.0.4",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
     "arktype": "3.0.4",
@@ -58,8 +57,5 @@
       "version": "26.14.0",
       "onFail": "warn"
     }
-  },
-  "inlinedDependencies": {
-    "arktype": "3.0.4"
   }
 }

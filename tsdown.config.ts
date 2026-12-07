@@ -1,4 +1,3 @@
-import { precompile } from "@ark/aot/unplugin";
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
@@ -11,8 +10,4 @@ export default defineConfig({
   // Lint options
   publint: true,
   attw: true,
-  // Plugins
-  plugins: [precompile.rolldown()],
-  // Dependency options
-  deps: { alwaysBundle: [/^arktype(\/|$)/] },
 });
