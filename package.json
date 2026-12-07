@@ -36,11 +36,13 @@
     "oxlint-tsgolint": "7.0.2009",
     "publint": "0.3.25",
     "tsdown": "0.23.8",
+    "type-fest": "6.0.3",
     "typescript": "7.1.0-beta",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "arktype": "^3.0.0"
+    "arktype": "^3.0.0",
+    "type-fest": "^6.0.0"
   },
   "devEngines": {
     "packageManager": {
