@@ -1,20 +1,20 @@
 import { type } from "arktype";
 
-const JSONModule = type.module({
-  JSONPrimitive: "string | number | boolean | null",
-  JSONObject: "Record<string, JSONValue>",
-  JSONArray: "JSONValue[]",
-  JSONValue: "JSONPrimitive | JSONObject | JSONArray",
+const JsonModule = type.module({
+  JsonPrimitive: "string | number | boolean | null",
+  JsonObject: "Record<string, JsonValue>",
+  JsonArray: "JsonValue[]",
+  JsonValue: "JsonPrimitive | JsonObject | JsonArray",
 });
 
-export const JSONPrimitiveSchema = JSONModule.JSONPrimitive;
-export type JSONPrimitive = typeof JSONPrimitiveSchema.infer;
+export const JsonPrimitiveSchema = JsonModule.JsonPrimitive;
+export type JsonPrimitive = typeof JsonPrimitiveSchema.infer;
 
-export const JSONObjectSchema = JSONModule.JSONObject;
-export type JSONObject = typeof JSONObjectSchema.infer;
+export const JsonObjectSchema = JsonModule.JsonObject;
+export type JsonObject = typeof JsonObjectSchema.infer;
 
-export const JSONArraySchema = JSONModule.JSONArray;
-export type JSONArray = typeof JSONArraySchema.infer;
+export const JsonArraySchema = JsonModule.JsonArray;
+export type JsonArray = typeof JsonArraySchema.infer;
 
-export const JSONValueSchema = JSONModule.JSONValue;
-export type JSONValue = typeof JSONValueSchema.infer;
+export const JsonValueSchema = JsonModule.JsonValue;
+export type JsonValue = typeof JsonValueSchema.infer;

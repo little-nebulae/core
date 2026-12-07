@@ -2,14 +2,14 @@ import type { Tagged } from "type-fest";
 
 import { type } from "arktype";
 
-import type { JSONValue } from "@/json/schemas/value";
+import type { JsonValue } from "@/json/schemas/value";
 
-export type JSONStringTagName = "JSONString";
+export type JsonStringTagName = "JsonString";
 
-export type JSONString<TOf extends JSONValue = JSONValue> = Tagged<
+export type JsonString<TOf extends JsonValue = JsonValue> = Tagged<
   string,
-  JSONStringTagName,
+  JsonStringTagName,
   TOf
 >;
 
-export const JSONStringSchema = type("string.json").as<JSONString>();
+export const JsonStringSchema = type("string.json").as<JsonString>();
