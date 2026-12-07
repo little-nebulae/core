@@ -1,13 +1,13 @@
-import type { ISOString, ValidDate } from "@/date/types";
+import type { ValidDate } from "@/date/types";
 
 import { InvalidDateError } from "@/date/errors";
+import { ISOStringSchema } from "@/date/schemas";
 import { UnexpectedError } from "@/error/classes/unexpected";
 import { composeErrorMessage } from "@/error/utils/compose-error-message";
 import { produceResult } from "@/result/utils/produce";
 
 export function convertValidDateToISOString(validDate: ValidDate) {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  return validDate.toISOString() as ISOString;
+  return ISOStringSchema.assert(validDate.toISOString());
 }
 
 export function convertDateToISOString(
@@ -15,8 +15,7 @@ export function convertDateToISOString(
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceResult({
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    tryFn: () => date.toISOString() as ISOString,
+    tryFn: () => ISOStringSchema.assert(date.toISOString()),
     catchFn: (error) => {
       const operation = "convert date to ISO string";
       if (error instanceof RangeError) {
