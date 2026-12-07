@@ -1,3 +1,10 @@
+import type {
+  JsonArray,
+  JsonObject,
+  JsonPrimitive,
+  JsonValue,
+} from "type-fest";
+
 import { type } from "arktype";
 
 const JsonModule = type.module({
@@ -7,14 +14,10 @@ const JsonModule = type.module({
   JsonValue: "JsonPrimitive | JsonObject | JsonArray",
 });
 
-export const JsonPrimitiveSchema = JsonModule.JsonPrimitive;
-export type JsonPrimitive = typeof JsonPrimitiveSchema.infer;
+export const JsonPrimitiveSchema = JsonModule.JsonPrimitive.as<JsonPrimitive>();
 
-export const JsonObjectSchema = JsonModule.JsonObject;
-export type JsonObject = typeof JsonObjectSchema.infer;
+export const JsonObjectSchema = JsonModule.JsonObject.as<JsonObject>();
 
-export const JsonArraySchema = JsonModule.JsonArray;
-export type JsonArray = typeof JsonArraySchema.infer;
+export const JsonArraySchema = JsonModule.JsonArray.as<JsonArray>();
 
-export const JsonValueSchema = JsonModule.JsonValue;
-export type JsonValue = typeof JsonValueSchema.infer;
+export const JsonValueSchema = JsonModule.JsonValue.as<JsonValue>();

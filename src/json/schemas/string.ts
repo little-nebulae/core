@@ -1,8 +1,6 @@
-import type { Tagged } from "type-fest";
+import type { JsonValue, Tagged } from "type-fest";
 
 import { type } from "arktype";
-
-import type { JsonValue } from "@/json/schemas/value";
 
 export type JsonStringTagName = "JsonString";
 
