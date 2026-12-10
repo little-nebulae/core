@@ -1,9 +1,9 @@
 import { type } from "arktype";
 
-import type { UUID } from "@/uuid/types";
+import type { Uuid } from "@/uuid/types";
 
-export const UUIDSchema = type("string.uuid").as<UUID>();
+export const UuidSchema = type("string.uuid").as<Uuid>();
 
-export const UUIDV4Schema = type("string.uuid.v4").as<UUID<"4">>();
+export const UuidV4Schema = type("string.uuid.v4").as<Uuid<"4">>();
 
-export const UUIDV7Schema = type("string.uuid.v7").as<UUID<"7">>();
+export const UuidV7Schema = type("string.uuid.v7").as<Uuid<"7">>();
