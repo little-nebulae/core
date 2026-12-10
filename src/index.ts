@@ -19,6 +19,7 @@ export * from "@/http/headers";
 export * from "@/http/media-types";
 export * from "@/http/request-methods";
 export * from "@/http/response-statuses/informational";
+export * from "@/http/response-statuses/successful";
 
 export * from "@/json/schemas/string";
 
