@@ -1,5 +1,6 @@
 import type { Tagged, ValueOf } from "type-fest";
 
+import type { ISOString } from "@/date/types";
 import type { LOG_LEVEL_ENUM } from "@/log/constants";
 import type { ResultDetails } from "@/result/types";
 import type { UUID } from "@/uuid/types";
@@ -13,7 +14,7 @@ export interface LogContext {
   who: string;
   didWhat: string;
   inWhere?: string;
-  atWhen: string | number;
+  atWhen: ISOString;
 }
 
 export interface LogDetails extends ResultDetails {
