@@ -24,6 +24,7 @@ export * from "@/http/response-statuses/redirection";
 export * from "@/http/response-statuses/error/client";
 export * from "@/http/response-statuses/error/server";
 export * from "@/http/response-statuses/error";
+export * from "@/http/response-statuses";
 
 export * from "@/json/schemas/string";
 
