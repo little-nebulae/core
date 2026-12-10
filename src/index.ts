@@ -20,6 +20,7 @@ export * from "@/http/media-types";
 export * from "@/http/request-methods";
 export * from "@/http/response-statuses/informational";
 export * from "@/http/response-statuses/successful";
+export * from "@/http/response-statuses/redirection";
 
 export * from "@/json/schemas/string";
 
