@@ -1,0 +1,22 @@
+import type { Tagged, ValueOf } from "type-fest";
+
+import type { LOG_LEVEL_ENUM } from "@/log/constants";
+import type { ResultDetails } from "@/result/types";
+
+export type LogIdTagName = "LogId";
+export type LogId = Tagged<string, LogIdTagName>;
+
+export type LogLevel = ValueOf<typeof LOG_LEVEL_ENUM>;
+
+export interface LogContext {
+  who: string;
+  didWhat: string;
+  inWhere?: string;
+  atWhen: string | number;
+}
+
+export interface LogDetails extends ResultDetails {
+  id: LogId;
+  level: LogLevel;
+  context: LogContext;
+}
