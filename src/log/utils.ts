@@ -1,0 +1,8 @@
+import type { LogId } from "@/log/types";
+
+import { generateUUIDV7 } from "@/uuid/utils";
+
+export function generateLogId() {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return generateUUIDV7() as LogId;
+}
