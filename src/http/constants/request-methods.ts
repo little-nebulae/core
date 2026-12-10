@@ -1,5 +1,3 @@
-import type { ValueOf } from "type-fest";
-
 export const HTTP_REQUEST_METHOD_ENUM = {
   GET: "GET",
   QUERY: "QUERY",
@@ -12,5 +10,3 @@ export const HTTP_REQUEST_METHOD_ENUM = {
   TRACE: "TRACE",
   CONNECT: "CONNECT",
 } as const;
-
-export type HttpRequestMethod = ValueOf<typeof HTTP_REQUEST_METHOD_ENUM>;
