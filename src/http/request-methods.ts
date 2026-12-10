@@ -1,3 +1,5 @@
+import { type } from "arktype";
+
 export const HTTP_REQUEST_METHOD_ENUM = {
   GET: "GET",
   QUERY: "QUERY",
@@ -10,3 +12,9 @@ export const HTTP_REQUEST_METHOD_ENUM = {
   TRACE: "TRACE",
   CONNECT: "CONNECT",
 } as const;
+
+export const HttpRequestMethodSchema = type.enumerated(
+  ...Object.values(HTTP_REQUEST_METHOD_ENUM),
+);
+
+export type HttpRequestMethod = typeof HttpRequestMethodSchema.infer;
