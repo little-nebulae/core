@@ -1,13 +1,7 @@
 import type { AnyBaseError } from "@/error/classes/base";
+import type { BaseResultDetails } from "@/result/schemas";
 
-export interface ResultDetails {
-  source: string;
-  input: unknown;
-  perf?: {
-    start: number;
-    end: number;
-    duration: number;
-  };
+export interface ResultDetails extends BaseResultDetails {
   children?: Result<unknown, AnyBaseError>[];
 }
 

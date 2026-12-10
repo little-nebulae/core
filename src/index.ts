@@ -4,6 +4,7 @@ export * from "@/error/classes/validation";
 export * from "@/error/utils/is-error";
 export * from "@/error/utils/compose-error-message";
 
+export * from "@/result/schemas";
 export type * from "@/result/types";
 export * from "@/result/utils/create";
 export * from "@/result/utils/produce";
