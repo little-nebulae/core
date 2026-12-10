@@ -11,7 +11,8 @@ export * from "@/result/utils/produce";
 export * from "@/result/utils/unwrap";
 
 export * from "@/log/constants";
-export type * from "@/log/types";
+export * from "@/log/schemas";
+export * from "@/log/utils";
 
 export type * from "@/date/types";
 export * from "@/date/schemas";

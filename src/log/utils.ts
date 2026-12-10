@@ -1,4 +1,4 @@
-import type { LogContext, LogId } from "@/log/types";
+import type { LogContext, LogId } from "@/log/schemas";
 
 import { generateUuidV7 } from "@/uuid/utils";
 
