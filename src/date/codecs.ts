@@ -1,13 +1,13 @@
 import { codec } from "arktype/codecs";
 
-import { ISOStringSchema, ValidDateSchema } from "@/date/schemas";
-import { convertValidDateToISOString } from "@/date/utils";
+import { IsoStringSchema, ValidDateSchema } from "@/date/schemas";
+import { convertValidDateToIsoString } from "@/date/utils";
 
 export const ValidDateToISOStringCodec = codec(
-  ISOStringSchema,
+  IsoStringSchema,
   ValidDateSchema,
   {
     decode: (isoString) => ValidDateSchema.assert(new Date(isoString)),
-    encode: (validDate) => convertValidDateToISOString(validDate),
+    encode: (validDate) => convertValidDateToIsoString(validDate),
   },
 );

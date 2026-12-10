@@ -1,7 +1,7 @@
 import { type } from "arktype";
 
-import type { ISOString, ValidDate } from "@/date/types";
+import type { IsoString, ValidDate } from "@/date/types";
 
 export const ValidDateSchema = type("Date").as<ValidDate>();
 
-export const ISOStringSchema = type("string.date.iso").as<ISOString>();
+export const IsoStringSchema = type("string.date.iso").as<IsoString>();
