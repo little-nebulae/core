@@ -9,6 +9,9 @@ export * from "@/result/utils/create";
 export * from "@/result/utils/produce";
 export * from "@/result/utils/unwrap";
 
+export * from "@/log/constants";
+export type * from "@/log/types";
+
 export type * from "@/date/types";
 export * from "@/date/schemas";
 export * from "@/date/codecs";
