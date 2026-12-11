@@ -1,3 +1,5 @@
+export type * from "@/error/types";
+export * from "@/error/schemas";
 export * from "@/error/classes/base";
 export * from "@/error/classes/unexpected";
 export * from "@/error/classes/validation";
