@@ -6,7 +6,6 @@ export const UNEXPECTED_ERROR_ENUM = {
   NAME: "UnexpectedError",
   CODE: "UNEXPECTED_ERROR",
 } as const;
-export type UnexpectedErrorCode = (typeof UNEXPECTED_ERROR_ENUM)["CODE"];
 
 export class UnexpectedError extends BaseError {
   readonly name = UNEXPECTED_ERROR_ENUM.NAME;
