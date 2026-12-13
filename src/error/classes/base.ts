@@ -16,9 +16,16 @@ export abstract class BaseError extends Error {
   }
 }
 
-export const BaseErrorObjectSchema = type("<tCode extends string>", {
-  "...": ErrorObjectSchema,
-  code: "tCode",
-});
-export const AnyBaseErrorObjectSchema =
-  BaseErrorObjectSchema("string").readonly();
+export const BaseErrorObjectSchema = type(
+  "<tName extends string, tCode extends string>",
+  {
+    "...": ErrorObjectSchema,
+    name: "tName",
+    code: "tCode",
+  },
+);
+
+export const AnyBaseErrorObjectSchema = BaseErrorObjectSchema(
+  "string",
+  "string",
+).readonly();
