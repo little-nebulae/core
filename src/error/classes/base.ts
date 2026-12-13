@@ -4,7 +4,7 @@ import { ErrorObjectSchema } from "@/error/schemas";
 
 export abstract class BaseError<TCode extends string> extends Error {
   // oxlint-disable-next-line unicorn/custom-error-definition
-  declare abstract readonly name: string;
+  abstract override readonly name: string;
   declare readonly message: string;
   declare readonly cause?: unknown;
   declare readonly stack?: string;
