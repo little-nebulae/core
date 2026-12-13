@@ -9,10 +9,7 @@ export class UnexpectedError extends BaseError<UnexpectedErrorCode> {
   readonly name = "UnexpectedError";
   readonly code = UNEXPECTED_ERROR_CODE;
 
-  constructor({
-    message,
-    cause,
-  }: Readonly<{ message: string; cause: unknown }>) {
+  constructor({ message, cause }: { message: string; cause: unknown }) {
     super({ message, cause });
   }
 }
