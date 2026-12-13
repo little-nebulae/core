@@ -1,17 +1,10 @@
-export abstract class BaseError<
-  TCode extends string,
-  TCause = undefined,
-> extends Error {
-  abstract readonly code: TCode;
-  declare readonly cause: TCause;
+export abstract class BaseError<TCode extends string> extends Error {
+  abstract code: TCode;
 
-  constructor(
-    message: string,
-    ...[cause]: TCause extends undefined ? [] : [TCause]
-  ) {
+  constructor({ message, cause }: { message: string; cause?: unknown }) {
     super(message, { cause });
     this.name = "BaseError";
   }
 }
 
-export type AnyBaseError = BaseError<string, unknown>;
+export type AnyBaseError = BaseError<string>;
