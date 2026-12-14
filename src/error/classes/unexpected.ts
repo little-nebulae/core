@@ -1,22 +1,12 @@
-import { type } from "arktype";
+import { BaseError } from "@/error/classes/base";
 
-import { BaseError, BaseErrorObjectSchema } from "@/error/classes/base";
-
-export const UNEXPECTED_ERROR_ENUM = {
-  NAME: "UnexpectedError",
-  CODE: "UNEXPECTED_ERROR",
-} as const;
+export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 
 export class UnexpectedError extends BaseError {
-  readonly name = UNEXPECTED_ERROR_ENUM.NAME;
-  readonly code = UNEXPECTED_ERROR_ENUM.CODE;
+  readonly name = "UnexpectedError";
+  readonly code = UNEXPECTED_ERROR_CODE;
 
   constructor({ message, cause }: { message: string; cause: unknown }) {
     super({ message, cause });
   }
 }
-
-export const UnexpectedErrorObjectSchema = BaseErrorObjectSchema(
-  type.unit(UNEXPECTED_ERROR_ENUM.NAME),
-  type.unit(UNEXPECTED_ERROR_ENUM.CODE),
-).readonly();
