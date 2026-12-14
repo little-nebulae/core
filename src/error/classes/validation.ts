@@ -1,6 +1,8 @@
 import type { ArkErrors } from "arktype";
 
-import { BaseError } from "@/error/classes/base";
+import { type } from "arktype";
+
+import { BaseError, CompactBaseErrorSchema } from "@/error/classes/base";
 
 export const VALIDATION_ERROR_CODE = "VALIDATION_ERROR";
 
@@ -12,3 +14,8 @@ export class ValidationError extends BaseError<ArkErrors> {
     super({ message: message ?? cause.summary, cause });
   }
 }
+
+export const CompactValidationErrorSchema = type("<tPath extends string>", {
+  "...": CompactBaseErrorSchema(type.unit(VALIDATION_ERROR_CODE)),
+  issues: "Record<tPath, string[]>",
+});
