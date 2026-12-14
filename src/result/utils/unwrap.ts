@@ -9,7 +9,6 @@ import type {
 import { BaseError } from "@/error/classes/base";
 
 export const UNWRAPPED_ERROR_CODE = "UNWRAPPED_ERROR";
-export type UnwrappedErrorCode = typeof UNWRAPPED_ERROR_CODE;
 
 export class UnwrappedError extends BaseError<AnyBaseError> {
   readonly name = "UnwrappedError";
