@@ -11,17 +11,14 @@ import { BaseError } from "@/error/classes/base";
 export const UNWRAPPED_ERROR_CODE = "UNWRAPPED_ERROR";
 export type UnwrappedErrorCode = typeof UNWRAPPED_ERROR_CODE;
 
-export class UnwrappedError extends BaseError<
-  UnwrappedErrorCode,
-  AnyBaseError
-> {
+export class UnwrappedError extends BaseError<AnyBaseError> {
+  readonly name = "UnwrappedError";
   readonly code = UNWRAPPED_ERROR_CODE;
   readonly details: ResultDetails & { success: false };
 
   constructor(failure: Failure<AnyBaseError>) {
     const { error, ...details } = failure;
-    super(error.message, error);
-    this.name = "UnwrappedError";
+    super({ message: error.message, cause: error });
     this.details = details;
   }
 }
