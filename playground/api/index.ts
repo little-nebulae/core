@@ -1,5 +1,6 @@
 import { db } from "@playground/api/db";
 import {
+  CreateNewNoteSuccessfulResponseBodySchema,
   CreateNewNoteUnexpectedErrorResponseBodySchema,
   CreateNewNoteValidationErrorResponseBodySchema,
   NewNoteSchema,
@@ -55,7 +56,11 @@ export const api = new Hono()
         });
         return context.json(body, 500);
       }
-      const encodedNote = output;
-      return context.json(encodedNote, 201);
+
+      const body = CreateNewNoteSuccessfulResponseBodySchema.from({
+        success: true,
+        data: output,
+      });
+      return context.json(body, 201);
     },
   );
