@@ -45,3 +45,6 @@ export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
     updatedAt: convertValidDateToIsoString(note.updatedAt),
   }),
 });
+
+export const NewNoteSchema = NoteSchema.pick("name", "content");
+export type NewNote = typeof NewNoteSchema.infer;
