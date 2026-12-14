@@ -1,7 +1,6 @@
 import { api } from "@playground/api";
 import {
   CreateNewNoteSuccessSchema,
-  CreateNewNoteValidationFailureSchema,
   NewNoteSchema,
   NoteCodec,
 } from "@playground/shared/schemas";
@@ -9,6 +8,8 @@ import { ArkErrors, flatMessagesByPath } from "arktype";
 import assert from "assert";
 import { testClient } from "hono/testing";
 import { describe, expect, test } from "vitest";
+
+import { ValidationFailureSchema } from "@/result/schemas/index";
 
 const client = testClient(api);
 
@@ -22,7 +23,7 @@ describe("Create new note endpoint", async () => {
     const body = await response.json();
 
     expect(response.status).toBe(422);
-    const failure = CreateNewNoteValidationFailureSchema.assert(body);
+    const failure = ValidationFailureSchema.assert(body);
     const error = failure.error;
     expect(error.message).toBe(expectedValidationOutput.summary);
     expect(error.issues).toStrictEqual(

@@ -7,14 +7,16 @@ import type { Uuid } from "@/uuid/types";
 
 import { ValidDateSchema } from "@/date/schemas";
 import {
-  CompactUnexpectedErrorSchema,
-  CompactValidationErrorSchema,
   convertValidDateToIsoString,
   IsoStringSchema,
   UuidV7Schema,
   ValidDateToISOStringCodec,
 } from "@/index";
-import { FailureSchema, SuccessSchema } from "@/result/schemas/index";
+import {
+  SuccessSchema,
+  UnexpectedFailureSchema,
+  ValidationFailureSchema,
+} from "@/result/schemas/index";
 
 export type NoteIdTagName = "NoteId";
 export type NoteId = Tagged<Uuid<"7">, NoteIdTagName>;
@@ -52,15 +54,9 @@ export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
 export const NewNoteSchema = NoteSchema.pick("name", "content");
 export type NewNote = typeof NewNoteSchema.infer;
 
-export const CreateNewNoteValidationFailureSchema = FailureSchema(
-  CompactValidationErrorSchema,
-);
-export const CreateNewNoteUnexpectedFailureSchema = FailureSchema(
-  CompactUnexpectedErrorSchema,
-);
 export const CreateNewNoteSuccessSchema = SuccessSchema(EncodedNoteSchema);
 export const CreateNewNoteResultSchema = type.or(
-  CreateNewNoteValidationFailureSchema,
-  CreateNewNoteUnexpectedFailureSchema,
+  ValidationFailureSchema,
+  UnexpectedFailureSchema,
   CreateNewNoteSuccessSchema,
 );

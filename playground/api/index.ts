@@ -1,8 +1,6 @@
 import { db } from "@playground/api/db";
 import {
   CreateNewNoteSuccessSchema,
-  CreateNewNoteUnexpectedFailureSchema,
-  CreateNewNoteValidationFailureSchema,
   NewNoteSchema,
   NoteCodec,
   NoteSchema,
@@ -12,6 +10,10 @@ import { Hono } from "hono";
 import { validator } from "hono/validator";
 
 import { generateUuidV7 } from "@/index";
+import {
+  UnexpectedFailureSchema,
+  ValidationFailureSchema,
+} from "@/result/schemas/index";
 
 export const api = new Hono()
   .get("/", (c) => c.text("Hello Node.js!"))
@@ -20,7 +22,7 @@ export const api = new Hono()
     validator("json", (value, context) => {
       const output = NewNoteSchema(value);
       if (output instanceof ArkErrors) {
-        const validationFailure = CreateNewNoteValidationFailureSchema.from({
+        const validationFailure = ValidationFailureSchema.from({
           success: false,
           error: {
             code: "VALIDATION_ERROR",
@@ -46,7 +48,7 @@ export const api = new Hono()
       const output = NoteCodec.encode(note);
       if (output instanceof ArkErrors) {
         console.error(output.summary);
-        const unexpectedFailure = CreateNewNoteUnexpectedFailureSchema.from({
+        const unexpectedFailure = UnexpectedFailureSchema.from({
           success: false,
           error: {
             code: "UNEXPECTED_ERROR",
