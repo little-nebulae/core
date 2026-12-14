@@ -1,7 +1,10 @@
-import { NewNoteSchema } from "@playground/shared/schemas";
+import { db } from "@playground/api/db";
+import { NewNoteSchema, NoteSchema } from "@playground/shared/schemas";
 import { ArkErrors } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
+
+import { generateUuidV7 } from "@/index";
 
 export const api = new Hono()
   .get("/", (c) => c.text("Hello Node.js!"))
@@ -14,4 +17,15 @@ export const api = new Hono()
       }
       return { newNote: output };
     }),
+    (context) => {
+      const { newNote } = context.req.valid("json");
+      const note = NoteSchema.assert({
+        ...newNote,
+        id: generateUuidV7(),
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      db.notes.set(note.id, note);
+      return context.json(note, 201);
+    },
   );
