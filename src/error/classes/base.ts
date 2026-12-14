@@ -1,6 +1,6 @@
 import { type } from "arktype";
 
-export abstract class BaseError<TCause = unknown> extends Error {
+export abstract class BaseError<TCause> extends Error {
   // oxlint-disable-next-line unicorn/custom-error-definition
   abstract override readonly name: string;
   abstract readonly code: string;

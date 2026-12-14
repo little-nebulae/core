@@ -4,7 +4,7 @@ import { BaseError, CompactBaseErrorSchema } from "@/error/classes/base";
 
 export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
 
-export class UnexpectedError extends BaseError {
+export class UnexpectedError extends BaseError<unknown> {
   readonly name = "UnexpectedError";
   readonly code = UNEXPECTED_ERROR_CODE;
 
