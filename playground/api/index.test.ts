@@ -1,7 +1,9 @@
 import { api } from "@playground/api";
 import {
+  CreateNewNoteSuccessSchema,
   CreateNewNoteValidationFailureSchema,
   NewNoteSchema,
+  NoteCodec,
 } from "@playground/shared/schemas";
 import { ArkErrors, flatMessagesByPath } from "arktype";
 import assert from "assert";
@@ -26,5 +28,19 @@ describe("Create new note endpoint", async () => {
     expect(error.issues).toStrictEqual(
       flatMessagesByPath(expectedValidationOutput),
     );
+  });
+
+  test("should respond with a success on valid new note data", async () => {
+    const newNote = NewNoteSchema.from({
+      name: "New note",
+      content: "This is a new note.",
+    });
+
+    const response = await client.notes.$post({ json: newNote });
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    const { data } = CreateNewNoteSuccessSchema.assert(body);
+    expect(NoteCodec.allows(data)).toBe(true);
   });
 });
