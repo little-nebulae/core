@@ -15,11 +15,11 @@ export const api = new Hono()
   .post(
     "/notes",
     validator("json", (value, context) => {
-      const newNote = NewNoteSchema(value);
-      if (newNote instanceof ArkErrors) {
-        return context.json(newNote.toJSON(), 422);
+      const output = NewNoteSchema(value);
+      if (output instanceof ArkErrors) {
+        return context.json(output.toJSON(), 422);
       }
-      return { newNote };
+      return { newNote: output };
     }),
     (context) => {
       const { newNote } = context.req.valid("json");
@@ -31,11 +31,11 @@ export const api = new Hono()
       });
       db.notes.set(note.id, note);
 
-      const encodedNote = NoteCodec.encode(note);
-      if (encodedNote instanceof ArkErrors) {
-        console.error(encodedNote.summary);
+      const output = NoteCodec.encode(note);
+      if (output instanceof ArkErrors) {
+        console.error(output.summary);
         return context.json("Something went wrong", 500);
       }
-      return context.json(encodedNote, 201);
+      return context.json({ note: output }, 201);
     },
   );
