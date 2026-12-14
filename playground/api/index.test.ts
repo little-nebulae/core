@@ -1,9 +1,9 @@
 import { api } from "@playground/api";
 import {
-  CreateNewNoteValidationErrorResponseBodySchema,
+  CreateNewNoteValidationFailureSchema,
   NewNoteSchema,
 } from "@playground/shared/schemas";
-import { ArkErrors } from "arktype";
+import { ArkErrors, flatMessagesByPath } from "arktype";
 import assert from "assert";
 import { testClient } from "hono/testing";
 import { describe, expect, test } from "vitest";
@@ -11,7 +11,7 @@ import { describe, expect, test } from "vitest";
 const client = testClient(api);
 
 describe("Create new note endpoint", async () => {
-  test("should respond with a validation error on invalid new note data", async () => {
+  test("should respond with a validation failure on invalid new note data", async () => {
     const invalidNewNote = { name: "", content: "$".repeat(20_000) };
     const expectedValidationOutput = NewNoteSchema(invalidNewNote);
     assert(expectedValidationOutput instanceof ArkErrors);
@@ -20,8 +20,11 @@ describe("Create new note endpoint", async () => {
     const body = await response.json();
 
     expect(response.status).toBe(422);
-    const validBody =
-      CreateNewNoteValidationErrorResponseBodySchema.assert(body);
-    expect(validBody.error.message).toBe(expectedValidationOutput.summary);
+    const failure = CreateNewNoteValidationFailureSchema.assert(body);
+    const error = failure.error;
+    expect(error.message).toBe(expectedValidationOutput.summary);
+    expect(error.issues).toStrictEqual(
+      flatMessagesByPath(expectedValidationOutput),
+    );
   });
 });

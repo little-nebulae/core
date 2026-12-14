@@ -1,13 +1,13 @@
 import { db } from "@playground/api/db";
 import {
-  CreateNewNoteSuccessfulResponseBodySchema,
-  CreateNewNoteUnexpectedErrorResponseBodySchema,
-  CreateNewNoteValidationErrorResponseBodySchema,
+  CreateNewNoteSuccessSchema,
+  CreateNewNoteUnexpectedFailureSchema,
+  CreateNewNoteValidationFailureSchema,
   NewNoteSchema,
   NoteCodec,
   NoteSchema,
 } from "@playground/shared/schemas";
-import { ArkErrors } from "arktype";
+import { ArkErrors, flatMessagesByPath } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
 
@@ -20,12 +20,12 @@ export const api = new Hono()
     validator("json", (value, context) => {
       const output = NewNoteSchema(value);
       if (output instanceof ArkErrors) {
-        const body = CreateNewNoteValidationErrorResponseBodySchema.from({
+        const body = CreateNewNoteValidationFailureSchema.from({
           success: false,
           error: {
-            name: "ValidationError",
             code: "VALIDATION_ERROR",
             message: output.summary,
+            issues: flatMessagesByPath(output),
           },
         });
         return context.json(body, 422);
@@ -46,10 +46,9 @@ export const api = new Hono()
       const output = NoteCodec.encode(note);
       if (output instanceof ArkErrors) {
         console.error(output.summary);
-        const body = CreateNewNoteUnexpectedErrorResponseBodySchema.from({
+        const body = CreateNewNoteUnexpectedFailureSchema.from({
           success: false,
           error: {
-            name: "UnexpectedError",
             code: "UNEXPECTED_ERROR",
             message: "Something went wrong.",
           },
@@ -57,7 +56,7 @@ export const api = new Hono()
         return context.json(body, 500);
       }
 
-      const body = CreateNewNoteSuccessfulResponseBodySchema.from({
+      const body = CreateNewNoteSuccessSchema.from({
         success: true,
         data: output,
       });
