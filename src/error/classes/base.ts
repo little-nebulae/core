@@ -11,6 +11,7 @@ export abstract class BaseError<TCause> extends Error {
     super(message, { cause });
   }
 }
+export type AnyBaseError = BaseError<unknown>;
 
 export const CompactBaseErrorSchema = type("<tCode extends string>", {
   code: "tCode",
