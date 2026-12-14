@@ -1,5 +1,9 @@
 import { db } from "@playground/api/db";
-import { NewNoteSchema, NoteSchema } from "@playground/shared/schemas";
+import {
+  NewNoteSchema,
+  NoteCodec,
+  NoteSchema,
+} from "@playground/shared/schemas";
 import { ArkErrors } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
@@ -26,6 +30,12 @@ export const api = new Hono()
         updatedAt: new Date(),
       });
       db.notes.set(note.id, note);
-      return context.json(note, 201);
+
+      const encodedNote = NoteCodec.encode(note);
+      if (encodedNote instanceof ArkErrors) {
+        console.error(encodedNote.summary);
+        return context.json("Something went wrong", 500);
+      }
+      return context.json(encodedNote, 201);
     },
   );
