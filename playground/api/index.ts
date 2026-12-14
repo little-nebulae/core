@@ -1,5 +1,6 @@
 import { db } from "@playground/api/db";
 import {
+  CreateNewNoteValidationErrorResponseBodySchema,
   NewNoteSchema,
   NoteCodec,
   NoteSchema,
@@ -17,7 +18,15 @@ export const api = new Hono()
     validator("json", (value, context) => {
       const output = NewNoteSchema(value);
       if (output instanceof ArkErrors) {
-        return context.json(output.toJSON(), 422);
+        const body = CreateNewNoteValidationErrorResponseBodySchema.from({
+          success: false,
+          error: {
+            name: "ValidationError",
+            code: "VALIDATION_ERROR",
+            message: output.summary,
+          },
+        });
+        return context.json(body, 422);
       }
       const newNote = output;
       return newNote;
