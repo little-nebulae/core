@@ -16,3 +16,5 @@ export const CompactBaseErrorSchema = type("<tCode extends string>", {
   code: "tCode",
   message: "string.nonblank",
 });
+
+export const AnyCompactBaseErrorSchema = CompactBaseErrorSchema("string");
