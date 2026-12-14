@@ -4,7 +4,7 @@ import { BaseError } from "@/error/classes/base";
 
 export const VALIDATION_ERROR_CODE = "VALIDATION_ERROR";
 
-export class ValidationError extends BaseError {
+export class ValidationError extends BaseError<ArkErrors> {
   readonly name = "ValidationError";
   readonly code = VALIDATION_ERROR_CODE;
 
