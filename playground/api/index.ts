@@ -15,11 +15,11 @@ export const api = new Hono()
   .post(
     "/notes",
     validator("json", (value, context) => {
-      const output = NewNoteSchema(value);
-      if (output instanceof ArkErrors) {
-        return context.json(output.toJSON(), 422);
+      const newNote = NewNoteSchema(value);
+      if (newNote instanceof ArkErrors) {
+        return context.json(newNote.toJSON(), 422);
       }
-      return { newNote: output };
+      return { newNote };
     }),
     (context) => {
       const { newNote } = context.req.valid("json");
