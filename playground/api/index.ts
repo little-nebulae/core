@@ -19,10 +19,11 @@ export const api = new Hono()
       if (output instanceof ArkErrors) {
         return context.json(output.toJSON(), 422);
       }
-      return { newNote: output };
+      const newNote = output;
+      return newNote;
     }),
     (context) => {
-      const { newNote } = context.req.valid("json");
+      const newNote = context.req.valid("json");
       const note = NoteSchema.assert({
         ...newNote,
         id: generateUuidV7(),
@@ -36,6 +37,7 @@ export const api = new Hono()
         console.error(output.summary);
         return context.json("Something went wrong", 500);
       }
-      return context.json({ note: output }, 201);
+      const encodedNote = output;
+      return context.json(encodedNote, 201);
     },
   );
