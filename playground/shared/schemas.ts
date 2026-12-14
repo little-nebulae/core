@@ -51,7 +51,7 @@ export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
 export const NewNoteSchema = NoteSchema.pick("name", "content");
 export type NewNote = typeof NewNoteSchema.infer;
 
-const CreateNewNoteValidationErrorResponseSchema = type({
+const CreateNewNoteValidationErrorResponseBodySchema = type({
   success: "false",
   error: {
     name: type.unit(VALIDATION_ERROR_ENUM.NAME),
@@ -59,7 +59,7 @@ const CreateNewNoteValidationErrorResponseSchema = type({
     message: "string.nonblank",
   },
 });
-const CreateNewNoteUnexpectedErrorResponseSchema = type({
+const CreateNewNoteUnexpectedErrorResponseBodySchema = type({
   success: "false",
   error: {
     name: type.unit(UNEXPECTED_ERROR_ENUM.NAME),
@@ -67,12 +67,12 @@ const CreateNewNoteUnexpectedErrorResponseSchema = type({
     message: "string.nonblank",
   },
 });
-const CreateNewNoteSuccessfulResponseSchema = type({
+const CreateNewNoteSuccessfulResponseBodySchema = type({
   success: "true",
   data: EncodedNoteSchema,
 });
-export const CreateNewNoteResponseSchema = type.or(
-  CreateNewNoteValidationErrorResponseSchema,
-  CreateNewNoteUnexpectedErrorResponseSchema,
-  CreateNewNoteSuccessfulResponseSchema,
+export const CreateNewNoteResponseBodySchema = type.or(
+  CreateNewNoteValidationErrorResponseBodySchema,
+  CreateNewNoteUnexpectedErrorResponseBodySchema,
+  CreateNewNoteSuccessfulResponseBodySchema,
 );
