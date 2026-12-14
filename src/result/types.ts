@@ -1,17 +1,25 @@
 import type { AnyBaseError } from "@/error/classes/base";
-import type { BaseResultDetails } from "@/result/schemas";
+import type {
+  DetailedFailureBase,
+  DetailedSuccessBase,
+  ResultDetailsBase,
+} from "@/result/schemas/detailed";
 
-export interface ResultDetails extends BaseResultDetails {
-  children?: Result<unknown, AnyBaseError>[];
+export type ChildrenDetails = Result<unknown, AnyBaseError>[];
+
+export interface ResultDetails extends ResultDetailsBase {
+  children?: ChildrenDetails;
 }
 
-export interface Success<TData> extends ResultDetails {
-  success: true;
+export interface Success<TData> extends DetailedSuccessBase {
+  children?: ChildrenDetails;
   data: TData;
 }
 
-export interface Failure<TError extends AnyBaseError> extends ResultDetails {
-  success: false;
+export interface Failure<
+  TError extends AnyBaseError,
+> extends DetailedFailureBase {
+  children?: ChildrenDetails;
   error: TError;
 }
 
