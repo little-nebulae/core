@@ -9,7 +9,9 @@ import { ValidDateSchema } from "@/date/schemas";
 import {
   convertValidDateToIsoString,
   IsoStringSchema,
+  UNEXPECTED_ERROR_ENUM,
   UuidV7Schema,
+  VALIDATION_ERROR_ENUM,
   ValidDateToISOStringCodec,
 } from "@/index";
 
@@ -48,3 +50,29 @@ export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
 
 export const NewNoteSchema = NoteSchema.pick("name", "content");
 export type NewNote = typeof NewNoteSchema.infer;
+
+const CreateNewNoteValidationErrorResponseSchema = type({
+  success: "false",
+  error: {
+    name: type.unit(VALIDATION_ERROR_ENUM.NAME),
+    code: type.unit(VALIDATION_ERROR_ENUM.CODE),
+    message: "string.nonblank",
+  },
+});
+const CreateNewNoteUnexpectedErrorResponseSchema = type({
+  success: "false",
+  error: {
+    name: type.unit(UNEXPECTED_ERROR_ENUM.NAME),
+    code: type.unit(UNEXPECTED_ERROR_ENUM.CODE),
+    message: "string.nonblank",
+  },
+});
+const CreateNewNoteSuccessfulResponseSchema = type({
+  success: "true",
+  data: EncodedNoteSchema,
+});
+export const CreateNewNoteResponseSchema = type.or(
+  CreateNewNoteValidationErrorResponseSchema,
+  CreateNewNoteUnexpectedErrorResponseSchema,
+  CreateNewNoteSuccessfulResponseSchema,
+);
