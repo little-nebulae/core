@@ -7,13 +7,14 @@ import type { Uuid } from "@/uuid/types";
 
 import { ValidDateSchema } from "@/date/schemas";
 import {
+  CompactUnexpectedErrorSchema,
+  CompactValidationErrorSchema,
   convertValidDateToIsoString,
   IsoStringSchema,
-  UNEXPECTED_ERROR_ENUM,
   UuidV7Schema,
-  VALIDATION_ERROR_ENUM,
   ValidDateToISOStringCodec,
 } from "@/index";
+import { FailureSchema, SuccessSchema } from "@/result/schemas/index";
 
 export type NoteIdTagName = "NoteId";
 export type NoteId = Tagged<Uuid<"7">, NoteIdTagName>;
@@ -51,28 +52,15 @@ export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
 export const NewNoteSchema = NoteSchema.pick("name", "content");
 export type NewNote = typeof NewNoteSchema.infer;
 
-export const CreateNewNoteValidationErrorResponseBodySchema = type({
-  success: "false",
-  error: {
-    name: type.unit(VALIDATION_ERROR_ENUM.NAME),
-    code: type.unit(VALIDATION_ERROR_ENUM.CODE),
-    message: "string.nonblank",
-  },
-});
-export const CreateNewNoteUnexpectedErrorResponseBodySchema = type({
-  success: "false",
-  error: {
-    name: type.unit(UNEXPECTED_ERROR_ENUM.NAME),
-    code: type.unit(UNEXPECTED_ERROR_ENUM.CODE),
-    message: "string.nonblank",
-  },
-});
-export const CreateNewNoteSuccessfulResponseBodySchema = type({
-  success: "true",
-  data: EncodedNoteSchema,
-});
-export const CreateNewNoteResponseBodySchema = type.or(
-  CreateNewNoteValidationErrorResponseBodySchema,
-  CreateNewNoteUnexpectedErrorResponseBodySchema,
-  CreateNewNoteSuccessfulResponseBodySchema,
+export const CreateNewNoteValidationFailureSchema = FailureSchema(
+  CompactValidationErrorSchema(NewNoteSchema.keyof()),
+);
+export const CreateNewNoteUnexpectedFailureSchema = FailureSchema(
+  CompactUnexpectedErrorSchema,
+);
+export const CreateNewNoteSuccessSchema = SuccessSchema(EncodedNoteSchema);
+export const CreateNewNoteResultSchema = type.or(
+  CreateNewNoteValidationFailureSchema,
+  CreateNewNoteUnexpectedFailureSchema,
+  CreateNewNoteSuccessSchema,
 );
