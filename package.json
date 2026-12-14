@@ -24,10 +24,12 @@
     "check": "pnpm run lint && pnpm run fmt:check",
     "fix": "pnpm run lint:fix && pnpm run fmt",
     "test": "vitest run",
-    "try": "oxnode ./src/try.ts"
+    "try": "oxnode ./src/try.ts",
+    "play:note:api": "oxnode ./playground/note/api/serve.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
+    "@hono/node-server": "2.1.11",
     "@oxc-node/cli": "1.0.4",
     "@types/node": "26.6.11",
     "arktype": "3.0.5",
