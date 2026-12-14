@@ -53,7 +53,7 @@ export const NewNoteSchema = NoteSchema.pick("name", "content");
 export type NewNote = typeof NewNoteSchema.infer;
 
 export const CreateNewNoteValidationFailureSchema = FailureSchema(
-  CompactValidationErrorSchema(NewNoteSchema.keyof()),
+  CompactValidationErrorSchema,
 );
 export const CreateNewNoteUnexpectedFailureSchema = FailureSchema(
   CompactUnexpectedErrorSchema,
