@@ -1,15 +1,13 @@
-import { db } from "@playground/api/db";
+import { insertNewNote } from "@playground/api/db";
 import {
   CreateNewNoteSuccessSchema,
   NewNoteSchema,
   NoteCodec,
-  NoteSchema,
 } from "@playground/shared/schemas";
 import { ArkErrors, flatMessagesByPath } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
 
-import { generateUuidV7 } from "@/index";
 import {
   UnexpectedFailureSchema,
   ValidationFailureSchema,
@@ -37,13 +35,7 @@ export const api = new Hono()
     }),
     (context) => {
       const newNote = context.req.valid("json");
-      const note = NoteSchema.assert({
-        ...newNote,
-        id: generateUuidV7(),
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      });
-      db.notes.set(note.id, note);
+      const note = insertNewNote(newNote);
 
       const output = NoteCodec.encode(note);
       if (output instanceof ArkErrors) {
