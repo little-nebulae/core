@@ -25,7 +25,7 @@
     "fix": "pnpm run lint:fix && pnpm run fmt",
     "test": "vitest run",
     "try": "oxnode ./src/try.ts",
-    "play:note:api": "oxnode ./playground/note/api/serve.ts"
+    "play:api": "oxnode ./playground/api/serve.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",

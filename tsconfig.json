@@ -23,7 +23,7 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@note/*": ["./playground/note/*"]
+      "@playground/*": ["./playground/*"]
     }
   },
   "include": [

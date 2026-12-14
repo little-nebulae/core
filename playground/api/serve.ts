@@ -1,5 +1,5 @@
 import { serve } from "@hono/node-server";
-import { api } from "@note/api";
+import { api } from "@playground/api";
 
 const server = serve(api);
 
