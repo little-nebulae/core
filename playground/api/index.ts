@@ -1,5 +1,6 @@
 import { db } from "@playground/api/db";
 import {
+  CreateNewNoteUnexpectedErrorResponseBodySchema,
   CreateNewNoteValidationErrorResponseBodySchema,
   NewNoteSchema,
   NoteCodec,
@@ -44,7 +45,15 @@ export const api = new Hono()
       const output = NoteCodec.encode(note);
       if (output instanceof ArkErrors) {
         console.error(output.summary);
-        return context.json("Something went wrong", 500);
+        const body = CreateNewNoteUnexpectedErrorResponseBodySchema.from({
+          success: false,
+          error: {
+            name: "UnexpectedError",
+            code: "UNEXPECTED_ERROR",
+            message: "Something went wrong.",
+          },
+        });
+        return context.json(body, 500);
       }
       const encodedNote = output;
       return context.json(encodedNote, 201);
