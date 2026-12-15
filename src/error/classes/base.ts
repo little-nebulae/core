@@ -19,3 +19,4 @@ export const CompactBaseErrorSchema = type("<tCode extends string>", {
 });
 
 export const AnyCompactBaseErrorSchema = CompactBaseErrorSchema("string");
+export type AnyCompactBaseError = typeof AnyCompactBaseErrorSchema.infer;
