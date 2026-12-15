@@ -2,12 +2,16 @@ import { addNote } from "@playground/api/db";
 import {
   CreateNewNoteSuccessSchema,
   NewNoteSchema,
+  NoteAlreadyExistedFailureSchema,
 } from "@playground/shared/schemas";
 import { ArkErrors, flatMessagesByPath } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
 
-import { ValidationFailureSchema } from "@/result/schemas/index";
+import {
+  UnexpectedFailureSchema,
+  ValidationFailureSchema,
+} from "@/result/schemas/index";
 
 export const api = new Hono()
   .get("/", (c) => c.text("Hello Node.js!"))
@@ -31,8 +35,32 @@ export const api = new Hono()
     }),
     (context) => {
       const newNote = context.req.valid("json");
-      const note = addNote(newNote);
+      const addNoteResult = addNote(newNote);
 
+      if (!addNoteResult.success) {
+        const addNoteError = addNoteResult.error;
+        if (addNoteError.code === "NOTE_ALREADY_EXISTED_ERROR") {
+          const noteAlreadyExistedFailure =
+            NoteAlreadyExistedFailureSchema.from({
+              success: false,
+              error: {
+                code: addNoteError.code,
+                message: addNoteError.message,
+              },
+            });
+          return context.json(noteAlreadyExistedFailure, 409);
+        }
+        const unexpectedFailure = UnexpectedFailureSchema.from({
+          success: false,
+          error: {
+            code: addNoteError.code,
+            message: addNoteError.message,
+          },
+        });
+        return context.json(unexpectedFailure, 500);
+      }
+
+      const note = addNoteResult.data;
       const success = CreateNewNoteSuccessSchema.from({
         success: true,
         data: note,
