@@ -1,8 +1,10 @@
+import type { NoteTitle } from "@playground/shared/schemas";
+
 import { api } from "@playground/api";
 import {
   CreateNewNoteSuccessSchema,
   NewNoteSchema,
-  NoteCodec,
+  NoteSchema,
 } from "@playground/shared/schemas";
 import { ArkErrors, flatMessagesByPath } from "arktype";
 import assert from "assert";
@@ -15,7 +17,11 @@ const client = testClient(api);
 
 describe("Create new note endpoint", async () => {
   test("should respond with a validation failure on invalid new note data", async () => {
-    const invalidNewNote = { name: "", content: "$".repeat(20_000) };
+    const invalidNewNote = {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      title: "" as NoteTitle,
+      content: "$".repeat(20_000),
+    };
     const expectedValidationOutput = NewNoteSchema(invalidNewNote);
     assert(expectedValidationOutput instanceof ArkErrors);
 
@@ -32,8 +38,8 @@ describe("Create new note endpoint", async () => {
   });
 
   test("should respond with a success on valid new note data", async () => {
-    const newNote = NewNoteSchema.from({
-      name: "New note",
+    const newNote = NewNoteSchema.assert({
+      title: "New note",
       content: "This is a new note.",
     });
 
@@ -42,6 +48,6 @@ describe("Create new note endpoint", async () => {
 
     expect(response.status).toBe(201);
     const { data } = CreateNewNoteSuccessSchema.assert(body);
-    expect(NoteCodec.allows(data)).toBe(true);
+    expect(NoteSchema.allows(data)).toBe(true);
   });
 });

@@ -2,16 +2,12 @@ import { insertNewNote } from "@playground/api/db";
 import {
   CreateNewNoteSuccessSchema,
   NewNoteSchema,
-  NoteCodec,
 } from "@playground/shared/schemas";
 import { ArkErrors, flatMessagesByPath } from "arktype";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
 
-import {
-  UnexpectedFailureSchema,
-  ValidationFailureSchema,
-} from "@/result/schemas/index";
+import { ValidationFailureSchema } from "@/result/schemas/index";
 
 export const api = new Hono()
   .get("/", (c) => c.text("Hello Node.js!"))
@@ -37,22 +33,9 @@ export const api = new Hono()
       const newNote = context.req.valid("json");
       const note = insertNewNote(newNote);
 
-      const output = NoteCodec.encode(note);
-      if (output instanceof ArkErrors) {
-        console.error(output.summary);
-        const unexpectedFailure = UnexpectedFailureSchema.from({
-          success: false,
-          error: {
-            code: "UNEXPECTED_ERROR",
-            message: "Something went wrong.",
-          },
-        });
-        return context.json(unexpectedFailure, 500);
-      }
-
       const success = CreateNewNoteSuccessSchema.from({
         success: true,
-        data: output,
+        data: note,
       });
       return context.json(success, 201);
     },
