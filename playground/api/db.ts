@@ -1,24 +1,18 @@
-import type { NewNote, Note, NoteId } from "@playground/shared/schemas";
+import type { NewNote, Note, NoteTitle } from "@playground/shared/schemas";
 
-import { NoteSchema } from "@playground/shared/schemas";
-
-import { generateUuidV7 } from "@/uuid/utils";
+import { IsoStringSchema } from "@/date/schemas";
 
 type Db = {
-  notes: Map<NoteId, Note>;
+  notes: Map<NoteTitle, Note>;
 };
 
 const db: Db = {
-  notes: new Map<NoteId, Note>(),
+  notes: new Map<NoteTitle, Note>(),
 };
 
 export function insertNewNote(newNote: NewNote) {
-  const note = NoteSchema.assert({
-    ...newNote,
-    id: generateUuidV7(),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  });
-  db.notes.set(note.id, note);
+  const now = IsoStringSchema.assert(new Date().toISOString());
+  const note = { ...newNote, createdAt: now, updatedAt: now };
+  db.notes.set(note.title, note);
   return note;
 }
