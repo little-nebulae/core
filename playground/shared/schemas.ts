@@ -2,18 +2,12 @@ import type { Tagged } from "type-fest";
 
 import { type } from "arktype";
 
-import type { Uuid } from "@/uuid/types";
-
-import { IsoStringSchema, UuidV7Schema } from "@/index";
+import { IsoStringSchema } from "@/index";
 import {
   SuccessSchema,
   UnexpectedFailureSchema,
   ValidationFailureSchema,
 } from "@/result/schemas/index";
-
-export type NoteIdTagName = "NoteId";
-export type NoteId = Tagged<Uuid<"7">, NoteIdTagName>;
-export const NoteIdSchema = UuidV7Schema.as<NoteId>();
 
 export type NoteTitle = Tagged<string, "NoteTitle">;
 export const NoteTitleSchema = type("string.nonblank <= 100").as<NoteTitle>();
