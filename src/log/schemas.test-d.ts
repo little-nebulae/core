@@ -2,12 +2,12 @@ import type { Except } from "type-fest";
 
 import { expectTypeOf, test } from "vitest";
 
-import type { BaseLogDetails, LogDetails } from "@/log/schemas";
+import type { LogDetailsBase, LogDetails } from "@/log/schemas";
 import type { ResultDetails } from "@/result/types";
 
-test("LogDetails type without the children prop should be equal to BaseLogDetails type", () => {
+test("LogDetails type without the children prop should be equal to LogDetailsBase type without the children prop", () => {
   type Actual = Except<LogDetails, "children">;
-  type Expected = BaseLogDetails;
+  type Expected = Except<LogDetailsBase, "children">;
 
   expectTypeOf<Actual>().toEqualTypeOf<Expected>();
 });
