@@ -1,4 +1,6 @@
-import { BaseError } from "@/error/classes/base";
+import { type } from "arktype";
+
+import { BaseError, CompactBaseErrorSchema } from "@/error/classes/base";
 import { composeErrorMessage } from "@/error/utils/compose-error-message";
 
 export const NOTE_ALREADY_EXISTED_ERROR_CODE = "NOTE_ALREADY_EXISTED_ERROR";
@@ -16,3 +18,6 @@ export class NoteAlreadyExistedError extends BaseError<null> {
     });
   }
 }
+export const CompactNoteAlreadyExistedErrorSchema = CompactBaseErrorSchema(
+  type.unit(NOTE_ALREADY_EXISTED_ERROR_CODE),
+);
