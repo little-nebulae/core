@@ -1,17 +1,10 @@
 import type { Tagged } from "type-fest";
 
 import { type } from "arktype";
-import { codec } from "arktype/codecs";
 
 import type { Uuid } from "@/uuid/types";
 
-import { ValidDateSchema } from "@/date/schemas";
-import {
-  convertValidDateToIsoString,
-  IsoStringSchema,
-  UuidV7Schema,
-  ValidDateToISOStringCodec,
-} from "@/index";
+import { IsoStringSchema, UuidV7Schema } from "@/index";
 import {
   SuccessSchema,
   UnexpectedFailureSchema,
@@ -22,39 +15,21 @@ export type NoteIdTagName = "NoteId";
 export type NoteId = Tagged<Uuid<"7">, NoteIdTagName>;
 export const NoteIdSchema = UuidV7Schema.as<NoteId>();
 
+export type NoteTitle = Tagged<string, "NoteTitle">;
+export const NoteTitleSchema = type("string.nonblank <= 100").as<NoteTitle>();
+export const NoteContentSchema = type("string.nonblank <= 10000");
 export const NoteSchema = type({
-  id: NoteIdSchema,
-  name: "string.nonblank <= 100",
-  content: "string.nonblank <= 10000",
-  createdAt: ValidDateSchema,
-  updatedAt: ValidDateSchema,
-});
-export type Note = typeof NoteSchema.infer;
-
-export const EncodedNoteSchema = type({
-  "...": NoteSchema.omit("createdAt", "updatedAt"),
+  title: NoteTitleSchema,
+  content: NoteContentSchema,
   createdAt: IsoStringSchema,
   updatedAt: IsoStringSchema,
 });
-export type EncodedNote = typeof EncodedNoteSchema.infer;
+export type Note = typeof NoteSchema.infer;
 
-export const NoteCodec = codec(EncodedNoteSchema, NoteSchema, {
-  decode: (encodedNote) => ({
-    ...encodedNote,
-    createdAt: ValidDateToISOStringCodec.from(encodedNote.createdAt),
-    updatedAt: ValidDateToISOStringCodec.from(encodedNote.updatedAt),
-  }),
-  encode: (note) => ({
-    ...note,
-    createdAt: convertValidDateToIsoString(note.createdAt),
-    updatedAt: convertValidDateToIsoString(note.updatedAt),
-  }),
-});
-
-export const NewNoteSchema = NoteSchema.pick("name", "content");
+export const NewNoteSchema = NoteSchema.pick("title", "content");
 export type NewNote = typeof NewNoteSchema.infer;
 
-export const CreateNewNoteSuccessSchema = SuccessSchema(EncodedNoteSchema);
+export const CreateNewNoteSuccessSchema = SuccessSchema(NoteSchema);
 export const CreateNewNoteResultSchema = type.or(
   ValidationFailureSchema,
   UnexpectedFailureSchema,
