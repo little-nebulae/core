@@ -25,10 +25,12 @@
     "fix": "pnpm run lint:fix && pnpm run fmt",
     "test": "vitest run",
     "try": "oxnode ./src/try.ts",
-    "play:api": "oxnode ./playground/api/serve.ts"
+    "play:api": "oxnode ./playground/api/serve.ts",
+    "play:cli": "oxnode ./playground/cli/index.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
+    "@clack/prompts": "1.9.0",
     "@hono/node-server": "2.1.12",
     "@oxc-node/cli": "1.0.4",
     "@types/node": "26.6.12",
