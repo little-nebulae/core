@@ -68,3 +68,5 @@ export const api = new Hono()
       return context.json(success, 201);
     },
   );
+
+export type Api = typeof api;
