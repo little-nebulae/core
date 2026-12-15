@@ -1,4 +1,4 @@
-import { insertNewNote } from "@playground/api/db";
+import { addNote } from "@playground/api/db";
 import {
   CreateNewNoteSuccessSchema,
   NewNoteSchema,
@@ -31,7 +31,7 @@ export const api = new Hono()
     }),
     (context) => {
       const newNote = context.req.valid("json");
-      const note = insertNewNote(newNote);
+      const note = addNote(newNote);
 
       const success = CreateNewNoteSuccessSchema.from({
         success: true,

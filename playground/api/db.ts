@@ -20,7 +20,7 @@ const db: Db = {
   notes: new Map<NoteTitle, Note>(),
 };
 
-export function insertNewNote(
+export function addNote(
   newNote: NewNote,
 ): DetailedResult<Note, NoteAlreadyExistedError | UnexpectedError> {
   const details = {
@@ -47,7 +47,7 @@ export function insertNewNote(
     return createDetailedFailure({
       ...details,
       error: new UnexpectedError({
-        message: composeErrorMessage({ operation: "insert new note" }),
+        message: composeErrorMessage({ operation: "add note" }),
         cause: error,
       }),
     });
