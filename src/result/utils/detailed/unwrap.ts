@@ -1,8 +1,8 @@
 import type { AnyBaseError } from "@/error/classes/base";
 import type {
-  AsyncResult,
-  Failure,
-  Result,
+  AsyncDetailedResult,
+  DetailedFailure,
+  DetailedResult,
   ResultDetails,
 } from "@/result/types";
 
@@ -15,22 +15,24 @@ export class UnwrappedError extends BaseError<AnyBaseError> {
   readonly code = UNWRAPPED_ERROR_CODE;
   readonly details: ResultDetails & { success: false };
 
-  constructor(failure: Failure<AnyBaseError>) {
+  constructor(failure: DetailedFailure<AnyBaseError>) {
     const { error, ...details } = failure;
     super({ message: error.message, cause: error });
     this.details = details;
   }
 }
 
-export function unwrapResult<TData>(result: Result<TData, AnyBaseError>) {
+export function unwrapDetailedResult<TData>(
+  result: DetailedResult<TData, AnyBaseError>,
+) {
   if (!result.success) {
     throw new UnwrappedError(result);
   }
   return result;
 }
 
-export async function unwrapAsyncResult<TData>(
-  asyncResult: AsyncResult<TData, AnyBaseError>,
+export async function unwrapAsyncDetailedResult<TData>(
+  asyncResult: AsyncDetailedResult<TData, AnyBaseError>,
 ) {
-  return unwrapResult(await asyncResult);
+  return unwrapDetailedResult(await asyncResult);
 }
