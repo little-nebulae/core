@@ -79,3 +79,5 @@ if (action === "ADD") {
     process.exit(1);
   }
 }
+
+outro("Goodbye!");
