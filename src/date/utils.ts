@@ -4,7 +4,7 @@ import { InvalidDateError } from "@/date/errors";
 import { IsoStringSchema } from "@/date/schemas";
 import { UnexpectedError } from "@/error/classes/unexpected";
 import { composeErrorMessage } from "@/error/utils/compose-error-message";
-import { produceResult } from "@/result/utils/produce";
+import { produceDetailedResult } from "@/result/utils/detailed/produce";
 
 export function convertValidDateToIsoString(validDate: ValidDate) {
   return IsoStringSchema.assert(validDate.toISOString());
@@ -14,7 +14,7 @@ export function convertDateToIsoString(
   date: Date,
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
-  return produceResult({
+  return produceDetailedResult({
     tryFn: () => IsoStringSchema.assert(date.toISOString()),
     catchFn: (error) => {
       const operation = "convert date to ISO string";

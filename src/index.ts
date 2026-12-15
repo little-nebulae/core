@@ -8,9 +8,9 @@ export * from "@/error/utils/compose-error-message";
 
 export * from "@/result/schemas";
 export type * from "@/result/types";
-export * from "@/result/utils/create";
-export * from "@/result/utils/produce";
-export * from "@/result/utils/unwrap";
+export * from "@/result/utils/detailed/create";
+export * from "@/result/utils/detailed/produce";
+export * from "@/result/utils/detailed/unwrap";
 
 export * from "@/log/constants";
 export * from "@/log/schemas";

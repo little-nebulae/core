@@ -5,28 +5,28 @@ import type {
   ResultDetailsBase,
 } from "@/result/schemas/detailed";
 
-export type ChildrenDetails = Result<unknown, AnyBaseError>[];
+export type ChildrenDetails = DetailedResult<unknown, AnyBaseError>[];
 
 export interface ResultDetails extends ResultDetailsBase {
   children?: ChildrenDetails;
 }
 
-export interface Success<TData> extends DetailedSuccessBase {
+export interface DetailedSuccess<TData> extends DetailedSuccessBase {
   children?: ChildrenDetails;
   data: TData;
 }
 
-export interface Failure<
+export interface DetailedFailure<
   TError extends AnyBaseError,
 > extends DetailedFailureBase {
   children?: ChildrenDetails;
   error: TError;
 }
 
-export type Result<TData, TError extends AnyBaseError> =
-  | Success<TData>
-  | Failure<TError>;
+export type DetailedResult<TData, TError extends AnyBaseError> =
+  | DetailedSuccess<TData>
+  | DetailedFailure<TError>;
 
-export type AsyncResult<TData, TError extends AnyBaseError> = Promise<
-  Result<TData, TError>
+export type AsyncDetailedResult<TData, TError extends AnyBaseError> = Promise<
+  DetailedResult<TData, TError>
 >;
