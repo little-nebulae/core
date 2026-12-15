@@ -4,7 +4,7 @@ import type {
   DetailedFailure,
   DetailedResult,
   ResultDetails,
-} from "@/result/types";
+} from "@/result/types/detailed";
 
 import { BaseError } from "@/error/classes/base";
 

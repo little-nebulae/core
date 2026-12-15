@@ -1,7 +1,7 @@
 import type { Except } from "type-fest";
 
 import type { AnyBaseError } from "@/error/classes/base";
-import type { DetailedFailure, DetailedSuccess } from "@/result/types";
+import type { DetailedFailure, DetailedSuccess } from "@/result/types/detailed";
 
 export function createDetailedSuccess<TData>({
   data,

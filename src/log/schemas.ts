@@ -2,7 +2,7 @@ import type { Except, Tagged } from "type-fest";
 
 import { type } from "arktype";
 
-import type { ResultDetails } from "@/result/types";
+import type { ResultDetails } from "@/result/types/detailed";
 import type { Uuid } from "@/uuid/types";
 
 import { IsoStringSchema } from "@/date/schemas";

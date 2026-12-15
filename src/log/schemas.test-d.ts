@@ -3,7 +3,7 @@ import type { Except } from "type-fest";
 import { expectTypeOf, test } from "vitest";
 
 import type { LogDetailsBase, LogDetails } from "@/log/schemas";
-import type { ResultDetails } from "@/result/types";
+import type { ResultDetails } from "@/result/types/detailed";
 
 test("LogDetails type without the children prop should be equal to LogDetailsBase type without the children prop", () => {
   type Actual = Except<LogDetails, "children">;

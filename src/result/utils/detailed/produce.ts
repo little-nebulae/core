@@ -5,7 +5,7 @@ import type {
   AsyncDetailedResult,
   DetailedResult,
   ResultDetails,
-} from "@/result/types";
+} from "@/result/types/detailed";
 
 import {
   createDetailedFailure,

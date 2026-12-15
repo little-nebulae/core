@@ -2,7 +2,7 @@ import type { NewNote, Note, NoteTitle } from "@playground/shared/schemas";
 
 import { NoteAlreadyExistedError } from "@playground/shared/errors";
 
-import type { DetailedResult, ResultDetails } from "@/result/types";
+import type { DetailedResult, ResultDetails } from "@/result/types/detailed";
 
 import { IsoStringSchema } from "@/date/schemas";
 import { UnexpectedError } from "@/error/classes/unexpected";

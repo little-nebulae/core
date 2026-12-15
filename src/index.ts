@@ -7,7 +7,7 @@ export * from "@/error/utils/is-error";
 export * from "@/error/utils/compose-error-message";
 
 export * from "@/result/schemas";
-export type * from "@/result/types";
+export type * from "@/result/types/detailed";
 export * from "@/result/utils/detailed/create";
 export * from "@/result/utils/detailed/produce";
 export * from "@/result/utils/detailed/unwrap";
