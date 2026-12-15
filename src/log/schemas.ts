@@ -1,4 +1,4 @@
-import type { Tagged } from "type-fest";
+import type { Except, Tagged } from "type-fest";
 
 import { type } from "arktype";
 
@@ -7,7 +7,7 @@ import type { Uuid } from "@/uuid/types";
 
 import { IsoStringSchema } from "@/date/schemas";
 import { LOG_LEVEL_ENUM } from "@/log/constants";
-import { BaseResultDetailsSchema } from "@/result/schemas";
+import { ResultDetailsBaseSchema } from "@/result/schemas/detailed";
 import { UuidV7Schema } from "@/uuid/schemas";
 
 export type LogIdTagName = "LogId";
@@ -25,13 +25,14 @@ export const LogContextSchema = type({
 });
 export type LogContext = typeof LogContextSchema.infer;
 
-export const BaseLogDetailsSchema = type({
-  "...": BaseResultDetailsSchema,
+export const LogDetailsBaseSchema = type({
+  "...": ResultDetailsBaseSchema,
   id: LogIdSchema,
   level: LogLevelSchema,
   context: LogContextSchema,
   output: "unknown",
 });
-export type BaseLogDetails = typeof BaseLogDetailsSchema.infer;
+export type LogDetailsBase = typeof LogDetailsBaseSchema.infer;
 
-export interface LogDetails extends BaseLogDetails, ResultDetails {}
+export interface LogDetails
+  extends Except<LogDetailsBase, "children">, ResultDetails {}
