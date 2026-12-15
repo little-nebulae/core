@@ -9,6 +9,9 @@ export const SuccessSchema = type("<tData>", {
   data: "tData",
 });
 
+export const AnySuccessSchema = SuccessSchema("unknown");
+export type AnySuccess = typeof AnySuccessSchema.infer;
+
 export const FailureSchema = type.generic([
   "tError",
   AnyCompactBaseErrorSchema,
@@ -16,6 +19,9 @@ export const FailureSchema = type.generic([
   success: "false",
   error: "tError",
 });
+
+export const AnyFailureSchema = FailureSchema(AnyCompactBaseErrorSchema);
+export type AnyFailure = typeof AnyFailureSchema.infer;
 
 export const ValidationFailureSchema = FailureSchema(
   CompactValidationErrorSchema,
