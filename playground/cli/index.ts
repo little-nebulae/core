@@ -1,3 +1,5 @@
+import type { NoteTitle } from "@playground/shared/schemas";
+
 import {
   cancel,
   intro,
@@ -5,6 +7,7 @@ import {
   log,
   multiline,
   note,
+  outro,
   select,
   text,
 } from "@clack/prompts";
@@ -36,33 +39,43 @@ if (isCancel(action)) {
 }
 
 if (action === "ADD") {
-  const title = await text({
-    message: "What's the new note's title?",
-    validate: NoteTitleSchema,
-  });
-  if (isCancel(title)) {
-    cancel("Operation canceled.");
-    process.exit(0);
-  }
+  let title: NoteTitle | undefined = undefined;
+  let content: string | undefined = undefined;
+  while (true) {
+    const titleInput = await text({
+      message: "What's the new note's title?",
+      initialValue: title ?? "",
+      validate: NoteTitleSchema,
+    });
+    if (isCancel(titleInput)) {
+      cancel("Operation canceled.");
+      process.exit(0);
+    }
+    title = NoteTitleSchema.assert(titleInput);
 
-  const content = await multiline({
-    message: "What's the new note's content?",
-    validate: NoteContentSchema,
-    showSubmit: true,
-  });
-  if (isCancel(content)) {
-    cancel("Operation canceled.");
-    process.exit(0);
-  }
+    const contentInput = await multiline({
+      message: "What's the new note's content?",
+      initialValue: content ?? "",
+      validate: NoteContentSchema,
+      showSubmit: true,
+    });
+    if (isCancel(contentInput)) {
+      cancel("Operation canceled.");
+      process.exit(0);
+    }
+    content = contentInput;
 
-  const addNoteResult = addNote({
-    title: NoteTitleSchema.assert(title),
-    content,
-  });
-  if (!addNoteResult.success) {
+    const addNoteResult = addNote({ title, content });
+    if (addNoteResult.success) {
+      log.success("A new note has been added!");
+      note(content, title);
+      break;
+    }
+    const addNoteError = addNoteResult.error;
+    if (addNoteError.code === "NOTE_ALREADY_EXISTED_ERROR") {
+      continue;
+    }
     log.error(addNoteResult.error.message);
     process.exit(1);
   }
-  log.success("A new note has been added!");
-  note(content, title);
 }
