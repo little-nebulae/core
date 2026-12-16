@@ -19,3 +19,11 @@ export const AnyBaseErrorCoreSchema = BaseErrorCoreSchema(
   BaseErrorMetaSchema,
 );
 export type AnyBaseErrorCore = typeof AnyBaseErrorCoreSchema.infer;
+
+export interface BaseErrorCore<
+  TCode extends string,
+  TMeta extends BaseErrorMeta,
+> extends AnyBaseErrorCore {
+  code: TCode;
+  meta: TMeta;
+}
