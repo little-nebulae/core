@@ -36,9 +36,7 @@ export abstract class BaseError<
     return { code: this.code, message: this.message, meta: this.meta };
   }
 
-  abstract serialize(): SerializedBaseError<
-    TCode,
-    JsonValue,
-    SerializedBaseErrorMeta
-  >;
+  abstract serialize(
+    ...args: unknown[]
+  ): SerializedBaseError<TCode, JsonValue, SerializedBaseErrorMeta>;
 }
