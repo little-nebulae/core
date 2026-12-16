@@ -18,11 +18,11 @@ export class UnexpectedError
   constructor({
     message,
     cause,
-    meta,
+    meta = null,
   }: {
     message: string;
     cause: unknown;
-    meta: SerializedBaseErrorMeta;
+    meta?: SerializedBaseErrorMeta;
   }) {
     super({ message, cause, meta });
     this.name = "UnexpectedError";
