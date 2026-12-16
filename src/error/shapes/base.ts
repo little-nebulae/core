@@ -3,7 +3,7 @@ import { type } from "arktype";
 import type { NonBlankString } from "@/string/schemas";
 
 import { NarrowErrorSchema } from "@/error/shapes/error";
-import { JsonValueSchema } from "@/json/schemas/value";
+import { JsonObjectSchema, JsonValueSchema } from "@/json/schemas/value";
 import { NonBlankStringSchema } from "@/string/schemas";
 
 export const BaseErrorMetaSchema = type.or("Record<string, unknown>", "null");
@@ -32,7 +32,7 @@ export interface BaseErrorCore<
   meta: TMeta;
 }
 
-export const SerializedBaseErrorMetaSchema = type("object.json | null");
+export const SerializedBaseErrorMetaSchema = type.or(JsonObjectSchema, "null");
 export type SerializedBaseErrorMeta =
   typeof SerializedBaseErrorMetaSchema.infer;
 
