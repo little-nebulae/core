@@ -30,6 +30,10 @@ export interface BaseErrorCore<
   meta: TMeta;
 }
 
+export const SerializedBaseErrorMetaSchema = type("object.json | null");
+export type SerializedBaseErrorMeta =
+  typeof SerializedBaseErrorMetaSchema.infer;
+
 export abstract class BaseError<
   TCode extends string,
   TCause,
