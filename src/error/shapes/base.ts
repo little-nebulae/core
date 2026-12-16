@@ -1,3 +1,5 @@
+import type { JsonValue } from "type-fest";
+
 import { type } from "arktype";
 
 import type { NonBlankString } from "@/string/schemas";
@@ -53,6 +55,16 @@ export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
   SerializedBaseErrorMetaSchema,
 );
 export type AnySerializedBaseError = typeof AnySerializedBaseErrorSchema.infer;
+
+export interface SerializedBaseError<
+  TCode extends string,
+  TCause extends JsonValue,
+  TMeta extends SerializedBaseErrorMeta,
+> extends AnySerializedBaseError {
+  cause: TCause;
+  code: TCode;
+  meta: TMeta;
+}
 
 export abstract class BaseError<
   TCode extends string,
