@@ -39,13 +39,20 @@ export type SerializedBaseErrorMeta =
 export const SerializedBaseErrorSchema = type.generic(
   ["tCode", "string"],
   ["tCause", JsonValueSchema],
-  ["tMeta", BaseErrorMetaSchema],
+  ["tMeta", SerializedBaseErrorMetaSchema],
 )({
   "...": NarrowErrorSchema,
   cause: "tCause",
   code: "tCode",
   meta: "tMeta",
 });
+
+export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
+  "string",
+  JsonValueSchema,
+  SerializedBaseErrorMetaSchema,
+);
+export type AnySerializedBaseError = typeof AnySerializedBaseErrorSchema.infer;
 
 export abstract class BaseError<
   TCode extends string,
