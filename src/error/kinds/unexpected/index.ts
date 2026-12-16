@@ -1,12 +1,10 @@
 import type { SerializedBaseErrorMeta } from "@/error/kinds/base/serialized";
-import type {
-  UnexpectedErrorCode,
-  UnexpectedErrorCore,
-} from "@/error/kinds/unexpected/core";
+import type { UnexpectedErrorCode } from "@/error/kinds/unexpected/code";
+import type { UnexpectedErrorCore } from "@/error/kinds/unexpected/core";
 import type { SerializedUnexpectedError } from "@/error/kinds/unexpected/serialized";
 
 import { BaseError } from "@/error/kinds/base";
-import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/core";
+import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/code";
 import { serializeUnknownError } from "@/error/utils/serialize-error";
 
 export class UnexpectedError
