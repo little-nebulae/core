@@ -57,4 +57,8 @@ export abstract class BaseError<
     this.name = "BaseError";
     this.meta = meta;
   }
+
+  getCore(): BaseErrorCore<TCode, TMeta> {
+    return { code: this.code, message: this.message, meta: this.meta };
+  }
 }
