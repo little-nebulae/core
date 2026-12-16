@@ -2,6 +2,7 @@ import { type } from "arktype";
 
 import type { NonBlankString } from "@/string/schemas";
 
+import { NarrowErrorSchema } from "@/error/shapes/error";
 import { JsonValueSchema } from "@/json/schemas/value";
 import { NonBlankStringSchema } from "@/string/schemas";
 
@@ -40,10 +41,8 @@ export const SerializedBaseErrorSchema = type.generic(
   ["tCause", JsonValueSchema],
   ["tMeta", BaseErrorMetaSchema],
 )({
-  name: NonBlankStringSchema,
-  message: NonBlankStringSchema,
+  "...": NarrowErrorSchema,
   cause: "tCause",
-  "stack?": NonBlankStringSchema,
   code: "tCode",
   meta: "tMeta",
 });
