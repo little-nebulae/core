@@ -2,6 +2,7 @@ import { type } from "arktype";
 
 import type { NonBlankString } from "@/string/schemas";
 
+import { JsonValueSchema } from "@/json/schemas/value";
 import { NonBlankStringSchema } from "@/string/schemas";
 
 export const BaseErrorMetaSchema = type.or("Record<string, unknown>", "null");
@@ -33,6 +34,19 @@ export interface BaseErrorCore<
 export const SerializedBaseErrorMetaSchema = type("object.json | null");
 export type SerializedBaseErrorMeta =
   typeof SerializedBaseErrorMetaSchema.infer;
+
+export const SerializedBaseErrorSchema = type.generic(
+  ["tCode", "string"],
+  ["tCause", JsonValueSchema],
+  ["tMeta", BaseErrorMetaSchema],
+)({
+  name: NonBlankStringSchema,
+  message: NonBlankStringSchema,
+  cause: "tCause",
+  "stack?": NonBlankStringSchema,
+  code: "tCode",
+  meta: "tMeta",
+});
 
 export abstract class BaseError<
   TCode extends string,
