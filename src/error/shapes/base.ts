@@ -13,3 +13,9 @@ export const BaseErrorCoreSchema = type.generic(
   message: NonBlankStringSchema,
   meta: "tMeta",
 });
+
+export const AnyBaseErrorCoreSchema = BaseErrorCoreSchema(
+  "string",
+  BaseErrorMetaSchema,
+);
+export type AnyBaseErrorCore = typeof AnyBaseErrorCoreSchema.infer;
