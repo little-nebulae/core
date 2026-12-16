@@ -9,3 +9,5 @@ export const PropertyKeySchema = type
 export const FlatArkErrorMessagesByPathSchema = type
   .declare<ReturnType<typeof flatMessagesByPath>>()
   .type("Record<string, string[]>");
+export type FlatArkErrorMessagesByPath =
+  typeof FlatArkErrorMessagesByPathSchema.infer;
