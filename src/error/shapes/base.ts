@@ -97,4 +97,10 @@ export abstract class BaseError<
   getCore(): BaseErrorCore<TCode, TMeta> {
     return { code: this.code, message: this.message, meta: this.meta };
   }
+
+  abstract serialize(): SerializedBaseError<
+    TCode,
+    JsonValue,
+    SerializedBaseErrorMeta
+  >;
 }
