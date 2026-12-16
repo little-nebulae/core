@@ -1,5 +1,7 @@
 import { type } from "arktype";
 
+import type { NonBlankString } from "@/string/schemas";
+
 import { NonBlankStringSchema } from "@/string/schemas";
 
 export const BaseErrorMetaSchema = type.or("Record<string, unknown>", "null");
@@ -26,4 +28,33 @@ export interface BaseErrorCore<
 > extends AnyBaseErrorCore {
   code: TCode;
   meta: TMeta;
+}
+
+export abstract class BaseError<
+  TCode extends string,
+  TCause,
+  TMeta extends BaseErrorMeta,
+>
+  extends Error
+  implements BaseErrorCore<TCode, TMeta>
+{
+  declare message: NonBlankString;
+  declare cause: TCause;
+
+  abstract readonly code: TCode;
+  readonly meta: TMeta;
+
+  constructor({
+    message,
+    cause,
+    meta,
+  }: {
+    message: string;
+    cause: TCause;
+    meta: TMeta;
+  }) {
+    super(message, { cause });
+    this.name = "BaseError";
+    this.meta = meta;
+  }
 }
