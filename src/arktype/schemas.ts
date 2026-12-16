@@ -9,7 +9,3 @@ export const PropertyKeySchema = type
 export const FlatArkErrorMessagesByPathSchema = type
   .declare<ReturnType<typeof flatMessagesByPath>>()
   .type("Record<string, string[]>");
-
-export const JsonPrimitiveSchema = type("string | number | boolean | null");
-
-export const JsonValueSchema = type.or(JsonPrimitiveSchema, "object.json");
