@@ -1,15 +1,14 @@
 import { type } from "arktype";
 
-import {
-  BaseErrorCoreSchema,
-  BaseErrorMetaSchema,
-} from "@/error/kinds/base/core";
+import { BaseErrorCoreSchema } from "@/error/kinds/base/core";
+import { SerializedBaseErrorMetaSchema } from "@/error/kinds/base/serialized";
 
 export const UNEXPECTED_ERROR_CODE = "UNEXPECTED_ERROR";
+export type UnexpectedErrorCode = typeof UNEXPECTED_ERROR_CODE;
 export const UnexpectedErrorCodeSchema = type.unit(UNEXPECTED_ERROR_CODE);
 
 export const UnexpectedErrorCoreSchema = BaseErrorCoreSchema(
   UnexpectedErrorCodeSchema,
-  BaseErrorMetaSchema,
+  SerializedBaseErrorMetaSchema,
 );
 export type UnexpectedErrorCore = typeof UnexpectedErrorCoreSchema.infer;
