@@ -1,6 +1,11 @@
 import type { flatMessagesByPath } from "arktype";
+import type { UnknownRecord } from "type-fest";
 
 import { type } from "arktype";
+
+export const UnknownRecordSchema = type
+  .declare<UnknownRecord>()
+  .type("Record<string, unknown>");
 
 export const FlatArkErrorMessagesByPathSchema = type
   .declare<ReturnType<typeof flatMessagesByPath>>()
